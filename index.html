@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Just another modern site...</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Readex+Pro:wght@160..700&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+        border: none;
+        outline: none;
+        list-style: none;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        background: #0a0a0a;
+        color: #fff;
+        width: 100vw;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      header {
+        width: 100%;
+        height: 680px;
+        background: #000;
+        color: #fff;
+        position: relative;
+      }
+
+      nav {
+        position: sticky;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 72px;
+        background: #00000080;
+        backdrop-filter: blur(24px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 32px;
+        z-index: 1000;
+        box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        font-family: "Readex Pro";
+        background: #000;
+        border-radius: 8px;
+        padding: 8px;
+        transition: 0.2s ease-in-out;
+        position: relative;
+        &::before {
+          content: "";
+          position: absolute;
+          top: -1px;
+          left: -1px;
+          width: 0;
+          height: calc(100% + 2px);
+          background: #fff;
+          border-radius: 8px;
+          z-index: -1;
+          transition: width 0.2s cubic-bezier(0.075, 0.82, 0.165, 1);
+        }
+      }
+
+      nav a.active {
+        position: relative;
+        &::before {
+          content: "";
+          position: absolute;
+          top: -1px;
+          left: -1px;
+          width: calc(100% + 2px);
+          height: calc(100% + 2px);
+          background: #fff;
+          border-radius: 8px;
+          z-index: -1;
+          transition: width 0.2s cubic-bezier(0.075, 0.82, 0.165, 1);
+        }
+      }
+
+      header h1 {
+        position: absolute;
+        top: 50%;
+        left: 12%;
+        transform: translateY(-50%);
+        max-width: 480px;
+        font-size: 84px;
+        font-weight: 700;
+        font-family: "Readex Pro";
+        line-height: 85%;
+        letter-spacing: 0;
+      }
+
+      main {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        gap: 12px;
+        flex-direction: column;
+        margin-bottom: 24px;
+      }
+
+      section {
+        max-width: 1280px;
+        width: 100%;
+        height: 100%;
+        margin: 0 auto;
+      }
+
+      #why .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 24px;
+        padding: 24px 0;
+      }
+
+      #why .cards .card {
+        padding: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        box-shadow: 0 8px 12px rgba(255, 255, 255, 0.02);
+        background: rgba(255, 255, 255, 0.02);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        transition: 0.2s cubic-bezier(0.075, 0.82, 0.165, 1);
+        cursor: pointer;
+        &:hover {
+          background: #222;
+          transform: translateY(-4px);
+          box-shadow: 0 8px 12px rgba(255, 255, 255, 0.04);
+        }
+      }
+
+      #why .cards .card h2 {
+        font-size: 24px;
+        font-weight: 600;
+        font-family: "Readex Pro";
+      }
+
+      #why .cards .card p {
+        font-size: 18px;
+      }
+
+      #about-me .section-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        height: 100%;
+      }
+
+      #about-me h3 {
+        font-size: 18px;
+        letter-spacing: 1px;
+        font-family: "Readex Pro";
+        line-height: 125%;
+        margin-bottom: 24px;
+      }
+
+      #about-me h2 {
+        font-size: 32px;
+        font-family: "Readex Pro";
+        line-height: 150%;
+        letter-spacing: 0.5px;
+      }
+
+      #about-me p {
+        font-size: 20px;
+        line-height: 125%;
+        letter-spacing: 0.5px;
+      }
+
+      #about-me span {
+        font-size: 84px;
+      }
+
+      footer {
+        width: 100%;
+        height: 72px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #000;
+        font-size: 16px;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="#" class="active">Home</a>
+        <a href="#why">Why?</a>
+        <a href="#about-me">About me</a>
+        <a href="#footer">Footer</a>
+      </nav>
+      <h1>JUST ANOTHER MODERN WEBSITE</h1>
+    </header>
+
+    <main>
+      <section id="why">
+        <div class="cards">
+          <div class="card">
+            <h2>I don't know why I made this website.</h2>
+            <p>
+              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sunt
+              quidem commodi ab recusandae magnam et impedit, sed velit eius,
+              nisi fugiat necessitatibus adipisci dicta labore, ducimus unde
+              illo consequuntur repellat.
+            </p>
+          </div>
+          <div class="card">
+            <h2>I don't know why I made this website.</h2>
+            <p>
+              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sunt
+              quidem commodi ab recusandae magnam et impedit, sed velit eius,
+              nisi fugiat necessitatibus adipisci dicta labore, ducimus unde
+              illo consequuntur repellat.
+            </p>
+          </div>
+          <div class="card">
+            <h2>I don't know why I made this website.</h2>
+            <p>
+              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sunt
+              quidem commodi ab recusandae magnam et impedit, sed velit eius,
+              nisi fugiat necessitatibus adipisci dicta labore, ducimus unde
+              illo consequuntur repellat.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about-me">
+        <h3>ABOUT ME</h3>
+        <div class="section-content">
+          <span class="material-symbols-outlined"> person </span>
+          <div class="right">
+            <h2>Hi! I'm Patrick!</h2>
+            <p>
+              A professional web developer. And I like developing websites,
+              because I'm a professional web developer.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer">&copy; 2026 - Patrick</footer>
+
+    <script>
+      const links = document.querySelectorAll("nav a");
+
+      links.forEach((link) => {
+        link.addEventListener("click", () => {
+          links.forEach((item) => item.classList.remove("active"));
+          link.classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>
